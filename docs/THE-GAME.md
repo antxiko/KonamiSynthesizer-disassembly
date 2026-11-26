@@ -66,7 +66,7 @@ four rows of letters and digits are 48 keys, white and black, with each
 key's note written above it according to the LAYOUT; the factory one gives a
 note to 40 (`0x4B71`). **One key sounds at a time**: the program reads the
 sample and sends it to the DAC byte by byte, and the pitch is set by how long
-it waits between bytes ([Findings](FINDINGS.md)). With the tone's EG TYP on
+it waits between bytes ([Findings](CURIOSITIES.html)). With the tone's EG TYP on
 DEC, the note is sustained while the key is held by repeating one page of the
 sample, and on release it goes on to the end; on DUR it plays through in one
 go.
@@ -76,7 +76,7 @@ go.
 **FILE** (`0xB5DB`) saves to and loads from tape three kinds of file: TONE
 (the sixteen tones with their sixteen waves, 4,608 bytes), LAYOUT (176 bytes)
 and SAMP (the synthesized sample, up to 16 KB, with its loop page). The
-format is in [The code](THE-CODE.md). The tape that came with the cartridge
+format is in [The code](UNDER-THE-HOOD.html). The tape that came with the cartridge
 carries seven SAMPs on its two sides: PIANO, BRASS and ORCHE of 16,384 bytes,
 TRUMPET of 12,288, SAMISEN of 7,792, DOG of 3,072 and CRASH of 16,384.
 
@@ -111,7 +111,7 @@ the oscillator's is inverted):
 And this is how they sound, synthesized with `tools/motor.py` and played
 with `tools/sonido.py` at A3 with the key held for a second. They are the
 bytes the cartridge sends to the DAC: tone 1 is checked against openMSX,
-22,273 bytes and 0 different ([In the emulator](IN-THE-EMULATOR.md)).
+22,273 bytes and 0 different ([In the emulator](UNDER-THE-HOOD.html)).
 
 | tone | | tone | |
 |---|---|---|---|
@@ -129,6 +129,6 @@ bytes the cartridge sends to the DAC: tone 1 is checked against openMSX,
 The oscillator reads one of the fourteen waves at `0x7200`, 256 signed
 samples each, in page `0x72` + wave (`0x56FF`). Wave 1 is the sine the user
 waves start out as; 15 is the user's, and 16 is noise, which is not a table:
-it comes from reading the BIOS ([Findings](FINDINGS.md)).
+it comes from reading the BIOS ([Findings](CURIOSITIES.html)).
 
 ![The fourteen oscillator waves](imagenes/ondas.png)

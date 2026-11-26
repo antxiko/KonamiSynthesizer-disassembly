@@ -68,7 +68,7 @@ cuatro filas de letras y números son 48 teclas, blancas y negras, con la
 nota de cada una escrita encima según el LAYOUT; el de fábrica da nota a 40
 (`0x4B71`). Suena **una tecla cada
 vez**: el programa lee el sample y lo manda al DAC byte a byte, y la altura
-de la nota la pone cuánto tarda entre byte y byte ([Hallazgos](HALLAZGOS.md)).
+de la nota la pone cuánto tarda entre byte y byte ([Hallazgos](CURIOSIDADES.html)).
 Con el EG TYP del timbre en DEC, la nota se sostiene mientras se tiene la
 tecla repitiendo una página del sample, y al soltar sigue hasta el final; en
 DUR suena entera de una vez.
@@ -78,7 +78,7 @@ DUR suena entera de una vez.
 **FILE** (`0xB5DB`) graba y carga en cinta tres clases de fichero: TONE
 (los dieciséis timbres con sus dieciséis ondas, 4.608 bytes), LAYOUT (176
 bytes) y SAMP (el sample sintetizado, hasta 16 KB, con su página de bucle).
-El formato está en [El código](EL-CODIGO.md). La cinta que venía con el
+El formato está en [El código](POR-DENTRO.html). La cinta que venía con el
 cartucho trae en sus dos caras siete SAMP: PIANO, BRASS y ORCHE de 16.384
 bytes, TRUMPET de 12.288, SAMISEN de 7.792, DOG de 3.072 y CRASH de 16.384.
 
@@ -113,7 +113,7 @@ del oscilador va invertida):
 Y así suenan, sintetizados con `tools/motor.py` y tocados con
 `tools/sonido.py` en LA3 con la tecla sostenida un segundo. Son los bytes que
 el cartucho manda al DAC: el timbre 1 está cotejado contra openMSX, 22.273
-bytes y 0 distintos ([En el emulador](EN-EL-EMULADOR.md)).
+bytes y 0 distintos ([En el emulador](POR-DENTRO.html)).
 
 | timbre | | timbre | |
 |---|---|---|---|
@@ -131,6 +131,6 @@ bytes y 0 distintos ([En el emulador](EN-EL-EMULADOR.md)).
 El oscilador lee una de las catorce ondas de `0x7200`, 256 muestras con
 signo cada una, en la página `0x72` + onda (`0x56FF`). La 1 es el seno con
 el que arrancan las ondas del usuario; la 15 es la del usuario, y la 16 es
-ruido, que no es una tabla: sale de leer la BIOS ([Hallazgos](HALLAZGOS.md)).
+ruido, que no es una tabla: sale de leer la BIOS ([Hallazgos](CURIOSIDADES.html)).
 
 ![Las catorce ondas del oscilador](../imagenes/ondas.png)
